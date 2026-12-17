@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingo Bot — Telegram tarjimon</title>
+<style>
+:root{--bg:#0b0b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f3f3ff;--mute:#a5a5c8;--a:#7c5cff;--b:#00d4ff;--c:#ff5ca8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;animation:float 14s ease-in-out infinite}
+.o1{width:420px;height:420px;background:var(--a);top:-100px;left:-100px}
+.o2{width:380px;height:380px;background:var(--b);bottom:-120px;right:-80px;animation-delay:-5s}
+.o3{width:300px;height:300px;background:var(--c);top:40%;left:55%;animation-delay:-9s;opacity:.3}
+@keyframes float{50%{transform:translate(40px,-50px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:28px 22px 60px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:60px}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:.5px}.logo span{background:linear-gradient(90deg,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-block;padding:13px 26px;border-radius:50px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:1rem;transition:.25s;box-shadow:0 8px 30px rgba(124,92,255,.4)}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.1;margin-bottom:20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--b),var(--c),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.hero p{color:var(--mute);font-size:1.1rem;line-height:1.6;margin-bottom:28px;max-width:480px}
+.phone{background:#10102a;border:1px solid var(--line);border-radius:34px;padding:18px;max-width:340px;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(3deg);transition:.4s}
+.phone:hover{transform:rotate(0)}
+.ph-top{text-align:center;font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.msgs{min-height:230px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.4;animation:pop .4s ease}
+.m.u{align-self:flex-end;background:linear-gradient(90deg,var(--a),#5b7cff);border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
+.kb{display:flex;gap:8px;margin-top:14px}.kb div{flex:1;text-align:center;font-size:.8rem;padding:9px 4px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+section{margin-top:90px}
+h2{font-size:2rem;margin-bottom:26px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;backdrop-filter:blur(10px);transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--a)}
+.card .ic{font-size:2.2rem;margin-bottom:12px}.card h3{margin-bottom:8px}.card p{color:var(--mute);line-height:1.5}
+.demo{max-width:640px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px}
+.row{display:flex;gap:10px}
+input{flex:1;padding:14px 18px;border-radius:50px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);font-size:1rem;outline:none}
+input:focus{border-color:var(--b)}
+#out{margin-top:20px;font-size:1.5rem;font-weight:700;min-height:40px;text-align:center;background:linear-gradient(90deg,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+#alt{text-align:center;color:var(--mute);margin-top:6px;font-size:.95rem}
+footer{text-align:center;color:var(--mute);margin-top:70px;font-size:.9rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.phone{transform:none}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<main>
+  <nav><div class="logo">Lingo<span>Bot</span></div><a class="btn tg" href="#" target="_blank">Telegramda ochish</a></nav>
+
+  <div class="hero">
+    <div>
+      <h1>Tilni <em>tarjima</em> qiling, yoki shunchaki <em>gaplashing</em></h1>
+      <p>Telegramdagi aqlli yordamchi: bir tugmada do'stdek suhbatlashadi, ikkinchisida har qanday so'zni bir zumda tarjima qiladi.</p>
+      <a class="btn tg" href="#" target="_blank">🚀 Botni boshlash</a>
+    </div>
+    <div class="phone">
+      <div class="ph-top">🤖 Lingo Bot</div>
+      <div class="msgs" id="msgs"></div>
+      <div class="kb"><div>💬 Gaplashish</div><div>📖 So'z tarjima</div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Ikki rejim, bitta bot</h2>
+    <div class="cards">
+      <div class="card"><div class="ic">💬</div><h3>Gaplashish</h3><p>"Hello, how are you?" desangiz — tarjima emas, haqiqiy javob qaytaradi. Til o'rganish uchun ajoyib mashq.</p></div>
+      <div class="card"><div class="ic">📖</div><h3>So'z tarjima</h3><p>"book" yozing — "book = kitob". O'zbekcha yozsangiz inglizchaga, boshqa tilda yozsangiz o'zbekchaga o'giradi.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Tez va bepul</h3><p>Kalitlarsiz ishlaydi, javoblar bir necha soniyada keladi.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Shu yerning o'zida sinab ko'ring</h2>
+    <div class="demo">
+      <div class="row"><input id="inp" placeholder="So'z yoki gap yozing... (masalan: book)"><button class="btn" id="go">Tarjima</button></div>
+      <div id="out"></div><div id="alt"></div>
+    </div>
+  </section>
+
+  <footer>Express.js • Telegram Bot API • Lingo Bot © 2026</footer>
+</main>
+<script>
+fetch('/api/info').then(r=>r.json()).then(d=>{
+  if(d.username) document.querySelectorAll('.tg').forEach(a=>a.href='https://t.me/'+d.username);
+}).catch(()=>{});
+
+const script=[['u','Hello, how are you?'],['b','I\'m great, thanks! 😊 How about you?'],['u','book'],['b','book = kitob'],['u','salom'],['b','salom = hello']];
+const msgs=document.getElementById('msgs');
+function play(){
+  msgs.innerHTML='';let i=0;
+  (function next(){
+    if(i>=script.length){return setTimeout(play,3500)}
+    const [t,x]=script[i++];const d=document.createElement('div');d.className='m '+t;d.textContent=x;msgs.appendChild(d);
+    setTimeout(next,1300);
+  })();
+}
+play();
+
+const inp=document.getElementById('inp'),out=document.getElementById('out'),alt=document.getElementById('alt');
+async function tr(){
+  const text=inp.value.trim();if(!text)return;
+  out.textContent='...';alt.textContent='';
+  try{
+    const r=await fetch('/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+    const d=await r.json();
+    if(d.error)throw new Error(d.error);
+    out.textContent=text+' = '+d.result;
+    if(d.alternatives&&d.alternatives.length>1)alt.textContent='Variantlar: '+d.alternatives.join(', ');
+  }catch(e){out.textContent='⚠️ '+e.message}
+}
+document.getElementById('go').onclick=tr;
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')tr()});
+</script>
+</body>
+</html>
